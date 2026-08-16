@@ -7,7 +7,7 @@
 <meta name="description" content="See what neighbors in Trumbull, Monroe, and Shelton say about Knecht's Garage — a five-time Nextdoor Neighborhood Favorite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    KNECHT'S GARAGE — Design System
@@ -57,13 +57,19 @@ body{
 body::before{
   content:"";
   position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.09;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image:
+    repeating-linear-gradient(112deg, rgba(0,0,0,.05) 0 1px, transparent 1px 320px),
+    repeating-linear-gradient(24deg, rgba(0,0,0,.04) 0 1px, transparent 1px 420px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* worn vignette — darkens corners like a shop floor under bare bulbs */
+/* worn vignette + a few faint oil-stain marks — subtle, at the edges, never over content */
 body::after{
   content:"";
-  position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse at center, transparent 45%, rgba(11,13,16,.16) 100%);
+  position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:multiply;
+  background:
+    radial-gradient(ellipse 300px 180px at 4% 96%, rgba(22,16,9,.14), transparent 70%),
+    radial-gradient(ellipse 220px 260px at 98% 8%, rgba(22,16,9,.10), transparent 70%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(11,13,16,.16) 100%);
 }
 header,main,footer{position:relative;z-index:1;}
 img{max-width:100%;display:block;}
@@ -95,6 +101,7 @@ h1,h2,h3,h4{
   margin-bottom:16px;
 }
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--safety);display:inline-block;}
+.eyebrow::after{content:"";width:26px;height:2px;background:var(--safety);display:inline-block;}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -126,19 +133,23 @@ header{
   border-bottom:3px solid var(--safety);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1180px;margin:0 auto;}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper);}
-.logo-badge{
-  width:42px;height:42px;border-radius:50%;
-  background:var(--steel);
-  border:2px solid var(--chrome-light);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:2px 2px 0 rgba(0,0,0,.6);
-  flex-shrink:0;
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--paper);}
+.logo-text{line-height:1;}
+.logo-text .l1{
+  font-family:'Yellowtail',cursive;
+  font-size:1.85rem;
+  font-weight:400;
+  color:var(--paper);
+  letter-spacing:.01em;
 }
-.logo-badge svg{width:22px;height:22px;stroke:var(--safety-light);}
-.logo-text{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;line-height:1.05;}
-.logo-text .l1{font-size:1.05rem;letter-spacing:.02em;}
-.logo-text .l2{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--chrome-light);font-weight:500;text-transform:uppercase;}
+.logo-text .l2{
+  font-family:'Yellowtail',cursive;
+  font-size:.95rem;
+  color:var(--chrome-light);
+  font-weight:400;
+  letter-spacing:.01em;
+  margin-left:6px;
+}
 
 .nav-links{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;}
 .nav-links a{text-decoration:none;color:var(--paper);opacity:.82;position:relative;padding-bottom:4px;transition:opacity .15s ease;}
@@ -179,6 +190,16 @@ header{
   box-shadow:inset 0 -10px 24px rgba(0,0,0,.6);
   animation: doorUp 1.4s cubic-bezier(.72,0,.24,1) .35s forwards;
   transform:translateY(0%);
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 100%,
+    97% 96%, 94% 99%, 91% 95%, 88% 100%, 85% 97%,
+    82% 99%, 79% 95%, 76% 98%, 73% 100%, 70% 96%,
+    67% 99%, 64% 95%, 61% 100%, 58% 97%, 55% 99%,
+    52% 95%, 49% 100%, 46% 96%, 43% 99%, 40% 95%,
+    37% 100%, 34% 97%, 31% 99%, 28% 95%, 25% 100%,
+    22% 96%, 19% 99%, 16% 95%, 13% 100%, 10% 97%,
+    7% 99%, 4% 95%, 1% 100%, 0% 97%
+  );
 }
 .door-panel::before{
   /* scratch / rust streaks — flat, no shine */
@@ -188,11 +209,15 @@ header{
     repeating-linear-gradient(87deg, rgba(255,255,255,.12) 0 1px, transparent 1px 220px);
 }
 .door-panel::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:64px;
-  background:linear-gradient(180deg, transparent, rgba(0,0,0,.6));
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 90px 50px at 14% 88%, rgba(70,45,20,.35), transparent 70%),
+    radial-gradient(ellipse 60px 90px at 82% 70%, rgba(60,38,18,.28), transparent 70%),
+    radial-gradient(ellipse 70px 40px at 55% 94%, rgba(70,45,20,.22), transparent 70%),
+    linear-gradient(180deg, transparent, rgba(0,0,0,.6));
 }
 .door-handle{
-  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+  position:absolute;left:50%;bottom:42px;transform:translateX(-50%);
   width:120px;height:14px;border-radius:2px;
   background:var(--chrome);
   box-shadow:2px 2px 0 rgba(0,0,0,.5);
@@ -281,11 +306,28 @@ section{padding:96px 0;}
 .ticket-icon svg{width:24px;height:24px;stroke:var(--steel);stroke-width:1.8;}
 .ticket h3{font-size:1.08rem;margin-bottom:6px;}
 .ticket p{color:var(--ink-soft);font-size:.9rem;margin:0;}
+.ticket-link{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;}
+.ticket-link:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(11,13,16,.9);}
+.ticket-link:hover .ticket-tag{background:var(--steel);color:var(--paper);}
 .ticket-tag{
   display:inline-block;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:.66rem;
   text-transform:uppercase;letter-spacing:.06em;color:var(--steel);
   border:1px solid var(--steel);padding:4px 9px;border-radius:0;
 }
+
+/* ---------- simple service list (homepage preview) ---------- */
+.simple-service-list{
+  list-style:none;margin:0 auto;padding:0;max-width:760px;
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1.5px solid var(--ink);
+}
+.simple-service-list li{
+  padding:17px 6px;border-bottom:1px solid var(--concrete-line);
+  font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;
+  display:flex;align-items:baseline;gap:10px;color:var(--ink);
+}
+.simple-service-list li::before{content:"—";color:var(--safety);font-family:'IBM Plex Mono',monospace;font-weight:700;flex-shrink:0;}
+@media(max-width:620px){.simple-service-list{grid-template-columns:1fr;}}
 
 /* ---------- services grid ---------- */
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
@@ -294,26 +336,13 @@ section{padding:96px 0;}
 
 /* ---------- process (how it works) ---------- */
 .process{background:var(--steel-dark);color:var(--paper);}
-.process-inner{display:grid;grid-template-columns:.95fr 1.3fr;gap:0;align-items:start;}
-.process-card{background:var(--paper);border:1.5px solid var(--ink);border-radius:0;box-shadow:var(--shadow-lg);overflow:hidden;color:var(--ink);}
-.process-card-head{
-  background:var(--asphalt);color:var(--paper);padding:18px 28px;
-  display:flex;justify-content:space-between;align-items:center;
-  font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;
-}
-.process-card-head span:last-child{color:var(--safety-light);}
-.process-list{padding:6px 28px 18px;}
-.process-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px dashed var(--concrete-line);}
-.process-item:last-child{border-bottom:none;}
-.process-num{
-  flex-shrink:0;width:32px;height:32px;border-radius:50%;
-  background:var(--steel);color:var(--paper);
-  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.82rem;
-  display:flex;align-items:center;justify-content:center;
-}
-.process-item h3{font-size:1rem;margin-bottom:3px;}
-.process-item p{color:var(--ink-soft);font-size:.88rem;margin:0;}
-@media(max-width:900px){.process-inner{grid-template-columns:1fr;gap:36px;}}
+.steps-clean{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:44px 36px;}
+.steps-clean-item{border-top:2px solid var(--safety);padding-top:20px;}
+.steps-clean-num{font-family:'Anton',sans-serif;font-size:2.2rem;color:var(--safety-light);line-height:1;margin-bottom:12px;}
+.steps-clean-item h3{color:var(--paper);font-size:1.05rem;margin-bottom:8px;}
+.steps-clean-item p{color:var(--chrome-light);font-size:.9rem;margin:0;}
+@media(max-width:900px){.steps-clean{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.steps-clean{grid-template-columns:1fr;gap:32px;}}
 
 /* ---------- reviews ---------- */
 .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 26px;}
@@ -355,7 +384,12 @@ section{padding:96px 0;}
 .contact-info{background:var(--steel);color:var(--paper);padding:52px 44px;}
 .contact-info h2{color:var(--paper);}
 .contact-info p{color:rgba(247,243,233,.85);}
-.contact-info .big-phone{font-family:'IBM Plex Mono',monospace;font-size:1.7rem;font-weight:700;display:block;margin:20px 0;text-decoration:none;color:var(--paper);}
+.contact-detail{display:flex;align-items:center;gap:12px;margin:18px 0;font-family:'IBM Plex Mono',monospace;font-size:1.05rem;font-weight:600;}
+.contact-detail svg{width:18px;height:18px;stroke:var(--safety-light);flex-shrink:0;}
+.contact-detail a{text-decoration:none;color:var(--paper);}
+.contact-detail a:hover{color:var(--safety-light);}
+.contact-btn-row{display:flex;gap:14px;margin:22px 0 6px;flex-wrap:wrap;}
+.btn-med{padding:11px 20px;font-size:.78rem;}
 .contact-info ul{list-style:none;padding:0;margin:26px 0 0;font-size:.9rem;}
 .contact-info li{padding:9px 0;border-top:1px solid rgba(247,243,233,.2);}
 .contact-form{padding:52px 44px;}
@@ -408,8 +442,7 @@ footer{background:var(--asphalt);color:rgba(247,243,233,.72);padding:44px 0 30px
 <header>
   <div class="nav">
     <a href="index.html" class="logo">
-      <span class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span>
-      <span class="logo-text"><span class="l1">Knecht's Garage</span><span class="l2">Est. 1961 &middot; Trumbull, CT</span></span>
+      <span class="logo-text"><span class="l1">Knecht's Garage</span><span class="l2">Est. 1961</span></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -439,6 +472,7 @@ footer{background:var(--asphalt);color:rgba(247,243,233,.72);padding:44px 0 30px
   </section>
 
   <div class="hazard"></div>
+
 
   <!-- STATS STRIP -->
   <div class="trust-strip">
@@ -470,7 +504,7 @@ footer{background:var(--asphalt);color:rgba(247,243,233,.72);padding:44px 0 30px
         </div>
         <div class="ticket review-ticket reveal">
           <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-quote">Asked around for a mechanic I could actually trust, and Knecht's came up again and again from neighbors on the Trumbull/Monroe line.</p>
+          <p class="review-quote">Asked around for a mechanic I could actually trust, and Knecht's came up again and again from neighbors across Monroe, Trumbull, and Shelton.</p>
           <div class="review-meta"><strong>D. M., Fairfield</strong><span>Nextdoor</span></div>
         </div>
         <div class="ticket review-ticket reveal">
@@ -494,7 +528,7 @@ footer{background:var(--asphalt);color:rgba(247,243,233,.72);padding:44px 0 30px
   <section class="cta-banner">
     <div class="wrap">
       <h2>Ready to see why neighbors keep coming back?</h2>
-      <p>Call the shop or send your car's details through the contact form — estimates are always free.</p>
+      <p>Call the shop or send your car's details through the contact form and we'll take it from there.</p>
       <a href="tel:2032686284" class="btn btn-ghost">Call (203) 268-6284</a>
     </div>
   </section>
@@ -506,7 +540,7 @@ footer{background:var(--asphalt);color:rgba(247,243,233,.72);padding:44px 0 30px
     <div class="footer-grid">
       <div class="footer-col">
         <h4>Knecht's Garage</h4>
-        <p>Family-owned automotive repair on the Trumbull/Monroe line since 1961. Honest diagnostics, straight talk, and work that holds up.</p>
+        <p>Family-owned automotive repair serving Monroe, Trumbull, Shelton &amp; beyond since 1961. Honest diagnostics, straight talk, and work that holds up.</p>
       </div>
       <div class="footer-col">
         <h4>Shop</h4>
