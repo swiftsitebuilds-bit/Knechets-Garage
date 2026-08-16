@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Knecht's Garage — Trumbull, CT</title>
+<meta name="description" content="Knecht's Garage has been family-owned and operated in Trumbull, CT since 1961 — now run by the third generation of the Knecht family.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   KNECHT'S GARAGE — Design System
+   Palette: asphalt / concrete / steel / safety-orange / chrome / paper
+   Type: Oswald (display/signage) + IBM Plex Sans (body) + IBM Plex Mono (data)
+   ========================================================================== */
+
+:root{
+  --asphalt:#0B0D10;
+  --asphalt-2:#14171B;
+  --concrete:#E4E3DD;
+  --concrete-dark:#D2D0C6;
+  --concrete-line:#A8A79D;
+  --steel:#16233A;
+  --steel-dark:#0C1420;
+  --steel-light:#2C4362;
+  --safety:#5A7FA6;
+  --safety-dark:#41618A;
+  --safety-light:#84A6C7;
+  --chrome:#767B7E;
+  --chrome-light:#B8BBBC;
+  --paper:#ECEBE4;
+  --paper-dark:#DCDACE;
+  --ink:#111316;
+  --ink-soft:#43474B;
+  --white:#F5F5F2;
+
+  /* hard, flat offset shadows — no blur, no glow */
+  --shadow-sm: 3px 3px 0 rgba(11,13,16,.9);
+  --shadow-md: 5px 5px 0 rgba(11,13,16,.85);
+  --shadow-lg: 7px 7px 0 rgba(11,13,16,.8);
+  --shadow-inset: none;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--concrete);
+  color:var(--ink);
+  font-family:'IBM Plex Sans',sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+/* subtle floor-texture noise */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* worn vignette — darkens corners like a shop floor under bare bulbs */
+body::after{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at center, transparent 45%, rgba(11,13,16,.16) 100%);
+}
+header,main,footer{position:relative;z-index:1;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+p{margin:0 0 1em;}
+
+h1,h2,h3,h4{
+  font-family:'Anton',sans-serif;
+  text-transform:uppercase;
+  font-weight:400;
+  letter-spacing:.015em;
+  color:var(--ink);
+  margin:0 0 .3em;
+  line-height:1.02;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+/* data / mono utility text — ticket numbers, phone, hours, prices */
+.mono{font-family:'IBM Plex Mono',monospace;}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  font-size:.72rem;
+  font-weight:600;
+  color:var(--safety);
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:16px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--safety);display:inline-block;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.04em;
+  font-size:.85rem;text-transform:uppercase;
+  padding:15px 28px;border-radius:0;border:2px solid var(--ink);
+  text-decoration:none;cursor:pointer;
+  transition:transform .1s ease, box-shadow .1s ease, background .1s ease, color .1s ease;
+}
+.btn-primary{
+  background:var(--safety);
+  border-color:var(--ink);color:var(--white);
+  box-shadow:4px 4px 0 var(--ink);
+}
+.btn-primary:hover{background:var(--safety-dark);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.btn-primary:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--ink);}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.btn-ghost:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+.btn-light{border-color:var(--paper);color:var(--paper);box-shadow:4px 4px 0 rgba(0,0,0,.5);}
+.btn-light:hover{background:var(--paper);color:var(--ink);transform:translate(-2px,-2px);}
+.btn-block{width:100%;}
+
+/* ---------- header / nav ---------- */
+header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(11,13,16,.96);
+  border-bottom:3px solid var(--safety);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1180px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper);}
+.logo-badge{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--steel);
+  border:2px solid var(--chrome-light);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:2px 2px 0 rgba(0,0,0,.6);
+  flex-shrink:0;
+}
+.logo-badge svg{width:22px;height:22px;stroke:var(--safety-light);}
+.logo-text{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;line-height:1.05;}
+.logo-text .l1{font-size:1.05rem;letter-spacing:.02em;}
+.logo-text .l2{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--chrome-light);font-weight:500;text-transform:uppercase;}
+
+.nav-links{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;}
+.nav-links a{text-decoration:none;color:var(--paper);opacity:.82;position:relative;padding-bottom:4px;transition:opacity .15s ease;}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--safety);transition:width .2s ease;}
+.nav-links a:hover{opacity:1;}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-links a.active{opacity:1;}
+
+.nav-phone{
+  display:flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-weight:700;
+  text-decoration:none;color:var(--paper);font-size:.92rem;white-space:nowrap;
+}
+.nav-phone svg{width:15px;height:15px;stroke:var(--safety);flex-shrink:0;}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+.nav-toggle svg{width:26px;height:26px;stroke:var(--paper);}
+
+@media(max-width:900px){
+  .nav-links{
+    position:fixed;top:70px;left:0;right:0;background:var(--asphalt);
+    flex-direction:column;gap:0;border-bottom:3px solid var(--safety);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav-links.open{max-height:340px;}
+  .nav-links a{display:block;padding:16px 28px;border-top:1px solid rgba(247,243,233,.12);}
+  .nav-toggle{display:block;}
+  .nav-phone{display:none;}
+}
+
+/* ---------- garage-door hero reveal ---------- */
+.door-wrap{position:relative;overflow:hidden;background:var(--asphalt);}
+.door-panel{
+  position:absolute;inset:0;z-index:20;
+  background:
+    repeating-linear-gradient(180deg,
+      #4B4F53 0px, #4B4F53 26px,
+      #3A3D40 26px, #3A3D40 30px,
+      #43474A 30px, #43474A 34px);
+  box-shadow:inset 0 -10px 24px rgba(0,0,0,.6);
+  animation: doorUp 1.4s cubic-bezier(.72,0,.24,1) .35s forwards;
+  transform:translateY(0%);
+}
+.door-panel::before{
+  /* scratch / rust streaks — flat, no shine */
+  content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;
+  background:
+    repeating-linear-gradient(95deg, rgba(0,0,0,.35) 0 2px, transparent 2px 140px),
+    repeating-linear-gradient(87deg, rgba(255,255,255,.12) 0 1px, transparent 1px 220px);
+}
+.door-panel::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:64px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,.6));
+}
+.door-handle{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+  width:120px;height:14px;border-radius:2px;
+  background:var(--chrome);
+  box-shadow:2px 2px 0 rgba(0,0,0,.5);
+}
+@keyframes doorUp{ to{ transform:translateY(-100%); } }
+
+@media (prefers-reduced-motion: reduce){
+  .door-panel{animation:none;display:none;}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:110px 0 76px;background:var(--asphalt);color:var(--paper);}
+.hero-inner{max-width:760px;}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.2rem);color:var(--paper);letter-spacing:0;}
+.hero h1 span{color:var(--safety);}
+.hero-sub{font-size:1.14rem;color:var(--chrome-light);max-width:56ch;margin:18px 0 34px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:28px;list-style:none;padding:0;margin:0;}
+.hero-badges li{display:flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--chrome-light);}
+.hero-badges svg{width:15px;height:15px;stroke:var(--safety);flex-shrink:0;}
+
+.page-hero{padding:74px 0 58px;background:var(--asphalt);color:var(--paper);}
+.page-hero .eyebrow{color:var(--safety);}
+.page-hero h1{color:var(--paper);font-size:clamp(2.1rem,4.2vw,3.1rem);}
+.page-hero p{color:var(--chrome-light);max-width:60ch;font-size:1.05rem;margin-top:14px;}
+
+/* ---------- stamped metal trust strip ---------- */
+.trust-strip{background:var(--steel);padding:16px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(0,0,0,.4);}
+.trust-track{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;}
+.trust-track span{display:flex;align-items:center;gap:8px;color:var(--paper);opacity:.94;white-space:nowrap;}
+.trust-track svg{width:13px;height:13px;stroke:var(--safety-light);flex-shrink:0;}
+
+/* ---------- hazard divider ---------- */
+.hazard{
+  height:10px;
+  background:repeating-linear-gradient(45deg,var(--safety) 0 18px, var(--asphalt) 18px 36px);
+}
+
+/* ---------- generic section ---------- */
+section{padding:96px 0;}
+.section-head{max-width:660px;margin-bottom:50px;}
+.section-head.center{margin:0 auto 56px;text-align:center;}
+.section-head p{color:var(--ink-soft);font-size:1.05rem;}
+.section-head.on-dark p{color:var(--chrome-light);}
+.section-head.on-dark h2{color:var(--paper);}
+
+/* ---------- stamped medallion badges ---------- */
+.stamp-row{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;}
+.stamp{
+  width:128px;text-align:center;font-family:'IBM Plex Mono',monospace;
+}
+.stamp-ring{
+  width:96px;height:96px;border-radius:50%;margin:0 auto 12px;
+  border:3px solid var(--steel);position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;
+  transform:rotate(-4deg);
+}
+.stamp:nth-child(2n) .stamp-ring{transform:rotate(3deg);}
+.stamp-ring::before{content:"";position:absolute;inset:6px;border:1px solid var(--steel);border-radius:50%;opacity:.55;}
+.stamp-ring svg{width:34px;height:34px;stroke:var(--steel);stroke-width:1.6;}
+.stamp-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);line-height:1.3;}
+
+/* ---------- ticket card (signature component) ---------- */
+.ticket{
+  background:var(--paper);
+  border:1.5px solid var(--ink);
+  border-radius:0;
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  padding:26px 24px 22px;
+  overflow:hidden;
+}
+.ticket::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:repeating-linear-gradient(90deg, var(--steel) 0 8px, transparent 8px 16px);
+}
+.ticket-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:10px;}
+.ticket-no{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--chrome);letter-spacing:.05em;white-space:nowrap;padding-top:4px;}
+.ticket-icon{
+  flex-shrink:0;width:50px;height:50px;border-radius:50%;
+  background:var(--concrete);
+  border:1.5px solid var(--ink);box-shadow:2px 2px 0 rgba(0,0,0,.5);
+  display:flex;align-items:center;justify-content:center;
+}
+.ticket-icon svg{width:24px;height:24px;stroke:var(--steel);stroke-width:1.8;}
+.ticket h3{font-size:1.08rem;margin-bottom:6px;}
+.ticket p{color:var(--ink-soft);font-size:.9rem;margin:0;}
+.ticket-tag{
+  display:inline-block;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:.66rem;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--steel);
+  border:1px solid var(--steel);padding:4px 9px;border-radius:0;
+}
+
+/* ---------- services grid ---------- */
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+@media(max-width:960px){.service-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:620px){.service-grid{grid-template-columns:1fr;}}
+
+/* ---------- process (how it works) ---------- */
+.process{background:var(--steel-dark);color:var(--paper);}
+.process-inner{display:grid;grid-template-columns:.95fr 1.3fr;gap:0;align-items:start;}
+.process-card{background:var(--paper);border:1.5px solid var(--ink);border-radius:0;box-shadow:var(--shadow-lg);overflow:hidden;color:var(--ink);}
+.process-card-head{
+  background:var(--asphalt);color:var(--paper);padding:18px 28px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;
+}
+.process-card-head span:last-child{color:var(--safety-light);}
+.process-list{padding:6px 28px 18px;}
+.process-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px dashed var(--concrete-line);}
+.process-item:last-child{border-bottom:none;}
+.process-num{
+  flex-shrink:0;width:32px;height:32px;border-radius:50%;
+  background:var(--steel);color:var(--paper);
+  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.82rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.process-item h3{font-size:1rem;margin-bottom:3px;}
+.process-item p{color:var(--ink-soft);font-size:.88rem;margin:0;}
+@media(max-width:900px){.process-inner{grid-template-columns:1fr;gap:36px;}}
+
+/* ---------- reviews ---------- */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 26px;}
+.review-ticket{transform:rotate(-1deg);}
+.review-ticket:nth-child(3n+2){transform:rotate(1.1deg);}
+.review-ticket:nth-child(3n){transform:rotate(-.5deg);}
+.review-ticket:hover{transform:rotate(0deg) translateY(-5px);box-shadow:var(--shadow-lg);}
+.review-stars{color:var(--safety);font-size:.95rem;letter-spacing:2px;margin-bottom:10px;}
+.review-quote{font-size:.92rem;color:var(--ink-soft);margin-bottom:16px;}
+.review-meta{display:flex;justify-content:space-between;align-items:baseline;font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;border-top:1px dashed var(--concrete-line);padding-top:12px;color:var(--chrome);}
+.review-meta strong{color:var(--ink);font-family:'IBM Plex Sans',sans-serif;text-transform:none;font-size:.85rem;font-weight:700;letter-spacing:0;}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.review-grid{grid-template-columns:1fr;}}
+
+/* ---------- timeline (about page) ---------- */
+.timeline{position:relative;padding-left:34px;border-left:3px solid var(--steel);}
+.timeline-item{position:relative;padding-bottom:44px;}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-item::before{
+  content:"";position:absolute;left:-42px;top:2px;width:16px;height:16px;border-radius:50%;
+  background:var(--safety);border:3px solid var(--paper);box-shadow:0 0 0 3px var(--steel);
+}
+.timeline-year{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--safety);font-size:.82rem;letter-spacing:.06em;margin-bottom:4px;}
+.timeline-item h3{font-size:1.15rem;margin-bottom:6px;}
+.timeline-item p{color:var(--ink-soft);margin:0;}
+
+/* ---------- area / map style block ---------- */
+.area{background:var(--asphalt);color:var(--paper);}
+.area .wrap{max-width:680px;text-align:center;}
+.area h2{color:var(--paper);}
+.area p{color:var(--chrome-light);}
+.area-list{list-style:none;padding:0;margin:28px 0 0;font-family:'IBM Plex Mono',monospace;font-size:.85rem;}
+.area-list li{padding:12px 0;border-top:1px solid rgba(247,243,233,.14);display:flex;justify-content:space-between;color:var(--paper);}
+.area-list li:last-child{border-bottom:1px solid rgba(247,243,233,.14);}
+.area-list span:last-child{color:var(--chrome-light);}
+
+/* ---------- contact ---------- */
+.contact-panel{background:var(--white);border:1.5px solid var(--ink);border-radius:0;display:grid;grid-template-columns:1fr 1fr;box-shadow:var(--shadow-lg);overflow:hidden;}
+.contact-info{background:var(--steel);color:var(--paper);padding:52px 44px;}
+.contact-info h2{color:var(--paper);}
+.contact-info p{color:rgba(247,243,233,.85);}
+.contact-info .big-phone{font-family:'IBM Plex Mono',monospace;font-size:1.7rem;font-weight:700;display:block;margin:20px 0;text-decoration:none;color:var(--paper);}
+.contact-info ul{list-style:none;padding:0;margin:26px 0 0;font-size:.9rem;}
+.contact-info li{padding:9px 0;border-top:1px solid rgba(247,243,233,.2);}
+.contact-form{padding:52px 44px;}
+.contact-form label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-bottom:6px;}
+.contact-form .field{margin-bottom:18px;}
+.contact-form input,.contact-form textarea,.contact-form select{
+  width:100%;padding:12px 14px;border:1.5px solid var(--ink);border-radius:0;
+  font-family:'IBM Plex Sans',sans-serif;font-size:.95rem;background:var(--concrete);color:var(--ink);
+}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{outline:2px solid var(--safety);outline-offset:1px;background:var(--white);}
+.contact-form textarea{resize:vertical;min-height:96px;}
+@media(max-width:900px){.contact-panel{grid-template-columns:1fr;}}
+
+.hours-table{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:.86rem;}
+.hours-table td{padding:10px 0;border-top:1px solid var(--concrete-line);}
+.hours-table td:last-child{text-align:right;color:var(--ink-soft);}
+
+/* ---------- CTA banner ---------- */
+.cta-banner{background:var(--safety);color:var(--white);text-align:center;padding:64px 0;}
+.cta-banner h2{color:var(--white);font-size:clamp(1.8rem,3.6vw,2.6rem);}
+.cta-banner p{color:rgba(255,253,249,.9);max-width:52ch;margin:0 auto 28px;}
+.cta-banner .btn-ghost{border-color:var(--white);color:var(--white);}
+.cta-banner .btn-ghost:hover{background:var(--white);color:var(--safety-dark);}
+
+/* ---------- footer ---------- */
+footer{background:var(--asphalt);color:rgba(247,243,233,.72);padding:44px 0 30px;font-size:.85rem;border-top:3px solid var(--safety);}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:32px;}
+.footer-col h4{color:var(--paper);font-size:.95rem;margin-bottom:14px;}
+.footer-col ul{list-style:none;padding:0;margin:0;}
+.footer-col li{margin-bottom:9px;}
+.footer-col a{text-decoration:none;color:rgba(247,243,233,.72);}
+.footer-col a:hover{color:var(--safety-light);}
+.footer-bottom{border-top:1px solid rgba(247,243,233,.14);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;}}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;transition:none;}
+  *{transition:none !important;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <span class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span>
+      <span class="logo-text"><span class="l1">Knecht's Garage</span><span class="l2">Est. 1961 &middot; Trumbull, CT</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-phone" href="tel:2032686284">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (203) 268-6284
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Our Story</p>
+      <h1>One shop. One family. Sixty-four years.</h1>
+      <p>Knecht's Garage was incorporated in 1963, two years after opening its doors — and it's never left 101 Monroe Turnpike since.</p>
+    </div>
+  </section>
+
+  <div class="hazard"></div>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="wrap" style="max-width:820px;">
+      <div class="section-head reveal">
+        <p class="eyebrow">Six Decades</p>
+        <h2>How a small garage became a Trumbull institution.</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-year mono">1961</div>
+          <h3>Doors open on Monroe Turnpike</h3>
+          <p>Knecht's Garage begins taking on repair work at 101 Monroe Tpke, right on the Trumbull/Monroe line — the same address it operates from today.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year mono">1963</div>
+          <h3>Incorporated as Knecht's Garage, Inc.</h3>
+          <p>The shop is formally incorporated, with the Knecht family at the helm — a structure that's stayed in place for over sixty years.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year mono">1961&ndash;2013</div>
+          <h3>Built on word of mouth</h3>
+          <p>Decades of oil changes, brake jobs, and honest diagnoses build a reputation that spreads the old-fashioned way — one satisfied customer telling the next.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year mono">2013</div>
+          <h3>BBB Accreditation</h3>
+          <p>Knecht's Garage becomes BBB accredited, formalizing a standard of trust the shop had already been holding itself to for half a century.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year mono">2018&ndash;2023</div>
+          <h3>Neighborhood Favorite, five years running</h3>
+          <p>Voted a Nextdoor Neighborhood Favorite across Trumbull, Monroe, and Shelton — recognition that comes directly from the people who live here.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year mono">Today</div>
+          <h3>Still Knecht-owned, still on Monroe Turnpike</h3>
+          <p>Shirley, Richard, and Donald Knecht run the shop today, backed by ASE-certified technicians and a NAPA AutoCare partnership — same address, same family, same standard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section style="background:var(--paper-dark);">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow">What Hasn't Changed</p>
+        <h2>The things a shop can't fake for sixty-four years.</h2>
+      </div>
+      <div class="service-grid">
+        <div class="ticket reveal">
+          <div class="ticket-head"><div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><span class="ticket-no mono">01</span></div>
+          <h3>Honest Diagnosis First</h3>
+          <p>We tell you what's actually wrong, not what's easiest to bill for — customers have said as much for years.</p>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-head"><div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg></div><span class="ticket-no mono">02</span></div>
+          <h3>Trained, Certified Hands</h3>
+          <p>ASE-certified technicians work on every vehicle, using NAPA parts backed by a real warranty.</p>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-head"><div class="ticket-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="ticket-no mono">03</span></div>
+          <h3>Family, Not Franchise</h3>
+          <p>The people running the shop today are the same family that opened it in 1961 — no corporate ownership, no rotating staff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="wrap">
+      <h2>Come see the shop for yourself.</h2>
+      <p>Stop by 101 Monroe Turnpike or call ahead — either way, you'll talk to someone who actually works on cars.</p>
+      <a href="contact.html" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Knecht's Garage</h4>
+        <p>Family-owned automotive repair on the Trumbull/Monroe line since 1961. Honest diagnostics, straight talk, and work that holds up.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li>101 Monroe Tpke<br>Trumbull, CT 06611</li>
+          <li><a href="tel:2032686284">(203) 268-6284</a></li>
+          <li><a href="mailto:knechtsgarage@gmail.com">knechtsgarage@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Knecht's Garage, Inc.</span>
+      <span>NAPA AutoCare &middot; ASE Certified &middot; Family-Owned Since 1961</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+});
+
+</script>
+</body>
+</html>
